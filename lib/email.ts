@@ -3,6 +3,7 @@ import { Resend } from 'resend';
 interface BookingData {
   name: string;
   email: string;
+  phone?: string;
   date?: string;
   hours?: string;
   notes?: string;
@@ -76,6 +77,7 @@ export async function sendBookingNotification(raw: BookingData) {
     ...raw,
     name: esc(raw.name),
     email: esc(raw.email),
+    phone: raw.phone && esc(raw.phone),
     date: raw.date && esc(raw.date),
     hours: raw.hours && esc(raw.hours),
     notes: raw.notes && esc(raw.notes),
@@ -148,6 +150,7 @@ export async function sendBookingNotification(raw: BookingData) {
         ${warning}
         <p><strong>Name:</strong> ${booking.name}</p>
         <p><strong>Email:</strong> ${booking.email}</p>
+        ${booking.phone ? `<p><strong>Phone:</strong> ${booking.phone}</p>` : ''}
         ${booking.packageTitle ? `<p><strong>Package:</strong> ${booking.packageTitle}</p>` : ''}
         ${booking.date ? `<p><strong>Date:</strong> ${booking.date}</p>` : ''}
         ${booking.hours ? `<p><strong>Hours:</strong> ${booking.hours}</p>` : ''}

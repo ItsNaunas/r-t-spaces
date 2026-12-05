@@ -167,6 +167,7 @@ async function finalizeBooking(session: Stripe.Checkout.Session): Promise<DoneRe
     saveBooking({
       name,
       email,
+      phone: session.customer_details?.phone || undefined,
       date: meta.bookingDate || undefined,
       hours: meta.bookingHours || undefined,
       notes: meta.bookingNotes || undefined,
@@ -198,6 +199,7 @@ async function finalizeBooking(session: Stripe.Checkout.Session): Promise<DoneRe
     sendBookingNotification({
       name,
       email,
+      phone: session.customer_details?.phone || undefined,
       date: meta.bookingDate || undefined,
       hours: meta.bookingHours || undefined,
       notes: meta.bookingNotes || undefined,
