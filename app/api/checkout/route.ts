@@ -230,6 +230,10 @@ export async function POST(request: Request) {
       ],
       mode: 'payment',
       customer_email: email,
+      // Required phone field, so the studio can call a customer who doesn't
+      // answer email. Lands in customer_details.phone, which the admin
+      // bookings sheet, customers list and booking email already read.
+      phone_number_collection: { enabled: true },
       // Close the session when the hold's payment window does; Stripe then
       // sends checkout.session.expired and the webhook releases the slot.
       expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_WINDOW_MINUTES * 60,

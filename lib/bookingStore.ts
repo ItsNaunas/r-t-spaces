@@ -3,6 +3,7 @@ import { getRedis } from "./redis";
 export type BookingEntry = {
   name: string;
   email: string;
+  phone?: string;
   date?: string;
   hours?: string;
   notes?: string;
