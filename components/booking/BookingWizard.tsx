@@ -470,7 +470,7 @@ export function BookingWizard({
           throw new Error(data?.error ?? "Something went wrong");
         }
         setStatus("success");
-        setMessage("Thanks! We'll confirm within 24 hours.");
+        setMessage("Thanks. We'll confirm within 24 hours.");
       }
     } catch (error) {
       setStatus("error");

@@ -6,7 +6,7 @@ import type { CheckoutOutcome } from '@/lib/checkoutOutcome';
 /** Copy per outcome. Only "confirmed" promises the slot is secured. */
 const COPY: Record<CheckoutOutcome, { title: string; body: string; next: string[] }> = {
   confirmed: {
-    title: 'Payment Successful!',
+    title: 'Payment received',
     body: "Your deposit has been received and your studio time is confirmed. We've emailed you the details.",
     next: [
       'Check your email for the booking confirmation and calendar invite',
@@ -25,7 +25,7 @@ const COPY: Record<CheckoutOutcome, { title: string; body: string; next: string[
     ],
   },
   balance_paid: {
-    title: "You're all paid up!",
+    title: "You're all paid up",
     body: "Thanks, your remaining balance has been received and your booking is now paid in full. We've emailed you a receipt.",
     next: ['Nothing else to pay', 'We look forward to seeing you at the studio'],
   },
@@ -36,7 +36,7 @@ const COPY: Record<CheckoutOutcome, { title: string; body: string; next: string[
   },
   voucher_bought: {
     title: 'Your gift voucher is on its way',
-    body: "Thanks for your purchase! We've emailed the voucher code, and sent it to the recipient if you gave us their email.",
+    body: "Thanks for your purchase. We've emailed the voucher code, and sent it to the recipient if you gave us their email.",
     next: [
       'The code works in the discount box when booking',
       "Any value left over after a booking stays on the code",
@@ -44,7 +44,7 @@ const COPY: Record<CheckoutOutcome, { title: string; body: string; next: string[
     ],
   },
   processing: {
-    title: 'Thanks! We are checking your payment',
+    title: "Thanks, we're checking your payment",
     body: "We're finalising your booking. You'll get a confirmation email as soon as it's done.",
     next: [
       "If you don't hear from us within the hour, contact us with your booking reference below",
@@ -104,10 +104,10 @@ export function BookingSuccessMessage({ outcome = 'confirmed' }: { outcome?: Che
               </a>{" "}
               or call{" "}
               <a
-                href="tel:07944667000"
+                href="tel:+447944667000"
                 className="font-semibold text-emerald-800 hover:underline"
               >
-                07944667000
+                07944 667000
               </a>
               .
             </p>

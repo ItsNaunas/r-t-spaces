@@ -9,23 +9,9 @@ import { Lightbox } from "@/components/Lightbox";
 import { useScrollAnimation } from "@/lib/useScrollAnimation";
 import { GradientBars } from "@/components/ui/gradient-bars";
 
-const categoryFilters = [
-  "All",
-  "Behind the scenes",
-  "Studio corners",
-  "Photobooth",
-  "Product",
-];
+const categoryFilters = ["All", "Behind the scenes", "Studio corners", "Kit and sets"];
 
-// Map gallery items to categories (simplified - you can enhance this)
-const getCategory = (item: typeof studioGallery[0]) => {
-  const focus = item.focus.toLowerCase();
-  if (focus.includes("behind") || focus.includes("lens") || focus.includes("tethered")) return "Behind the scenes";
-  if (focus.includes("corner") || focus.includes("lounge") || focus.includes("styled")) return "Studio corners";
-  if (focus.includes("booth") || focus.includes("neon") || focus.includes("photo")) return "Photobooth";
-  if (focus.includes("gear") || focus.includes("lighting") || focus.includes("props")) return "Product";
-  return "All";
-};
+const getCategory = (item: (typeof studioGallery)[number]) => item.category;
 
 export default function GalleryPage() {
   const [selectedFilter, setSelectedFilter] = useState("All");
@@ -54,11 +40,11 @@ export default function GalleryPage() {
               Gallery
             </p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-[var(--primary)] leading-tight mb-6 sm:mb-8">
-              Scenes from recent bookings
+              Photos of the studio
             </h1>
             <p className="text-lg sm:text-xl text-[var(--primary)]/90 leading-relaxed max-w-3xl">
-              Content teams, photographers, and community builders share the space
-              daily. Browse a few of our favorite captures and corners.
+              A look at the studio in Manor Park: the white cyclorama, the lighting, the
+              styled corners and the product table. Tap a photo to see it larger.
             </p>
           </div>
         </div>
@@ -145,7 +131,7 @@ export default function GalleryPage() {
                                   setLightboxOpen(true);
                                 }
                               }}
-                              aria-label={`View ${item.focus} by ${item.artist}`}
+                              aria-label={`View larger: ${item.focus}`}
                             >
                               {/* Purple frame */}
                               <div className="relative w-full h-full bg-white shadow-2xl overflow-hidden rounded-2xl border-2" style={{ borderColor: 'var(--primary)' }}>
@@ -185,8 +171,8 @@ export default function GalleryPage() {
                                   {item.artist}
                                 </p>
                               </div>
-                              <BookNowButton className="inline-block btn-primary btn-small">
-                                Check Availability
+                              <BookNowButton offer="hire" className="inline-block btn-primary btn-small">
+                                Check availability
                               </BookNowButton>
                             </div>
                           </div>
@@ -196,13 +182,13 @@ export default function GalleryPage() {
                   ) : (
                     <div className="text-center py-16 sm:py-20">
                       <p className="text-lg sm:text-xl text-[var(--muted-plum)]">
-                        No items found in this category.
+                        No photos in this category yet.
                       </p>
                       <button
                         onClick={() => setSelectedFilter("All")}
                         className="mt-6 btn-secondary"
                       >
-                        View All Images
+                        See all photos
                       </button>
                     </div>
                   )}

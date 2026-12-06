@@ -7,13 +7,13 @@ export type PolicySection = {
 export const STUDIO_TERMS_EFFECTIVE = "24 June 2026";
 
 export const STUDIO_TERMS_INTRO =
-  "These Terms & Conditions apply to all studio hire bookings made with RTspaces. By paying a deposit, making payment, entering the studio or signing the client agreement, the Client confirms acceptance of these Terms.";
+  "These Terms & Conditions apply to all studio hire bookings made with RT Spaces. By paying a deposit, making payment, entering the studio or signing the client agreement, the Client confirms acceptance of these Terms.";
 
 export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   {
     title: "1. Booking confirmation & deposit",
     items: [
-      "All bookings are subject to availability and confirmation by RTspaces.",
+      "All bookings are subject to availability and confirmation by RT Spaces.",
       "A non-refundable booking deposit of 50% of the total hire fee is required to secure the booking date and time.",
       "A booking is not confirmed until the deposit has been received.",
       "The remaining balance must be paid in full before the session begins. Access to the studio will not be granted until full payment has cleared.",
@@ -32,7 +32,7 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
     items: [
       "Full payment must be received before studio access is provided.",
       "Any additional charges incurred during the booking must be settled before departure unless otherwise agreed in writing.",
-      "RTspaces reserves the right to refuse access where payment remains outstanding.",
+      "RT Spaces reserves the right to refuse access where payment remains outstanding.",
     ],
   },
   {
@@ -40,14 +40,14 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
     items: [
       "Clients are expected to arrive at the agreed booking time.",
       "Late arrival does not extend the booking end time.",
-      "RTspaces may allow a 5 minute grace period at its discretion only.",
+      "RT Spaces may allow a 5 minute grace period at its discretion only.",
       "If the Client exceeds the booked session time, a £15 late fee will apply for the first 15 minutes beyond the agreed end time, and continued use of the studio will be charged proportionally based on the standard rate of £55 per hour.",
       "Sessions must end at the agreed time where another booking follows.",
     ],
   },
   {
     title: "5. Card authorisation",
-    body: "By booking with RTspaces, you authorise us to charge the card used for the booking for any of the following where they apply:",
+    body: "By booking with RT Spaces, you authorise us to charge the card used for the booking for any of the following where they apply:",
     items: [
       "Late fees",
       "Overtime",
@@ -72,12 +72,12 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
       "Food and drink are only permitted where approved.",
       "Children must remain supervised at all times.",
       "Clients are responsible for the behaviour of all guests, models, assistants, suppliers, and visitors attending their booking.",
-      "RTspaces reserves the right to end a booking immediately without refund where conduct is unsafe, abusive, unlawful, or damaging.",
+      "RT Spaces reserves the right to end a booking immediately without refund where conduct is unsafe, abusive, unlawful, or damaging.",
     ],
   },
   {
     title: "8. Damage, equipment liability & cleaning charges",
-    body: "Clients accept full responsibility for all studio areas, furniture, fixtures, props, and equipment used during their booking. Any damaged, lost, broken, stolen, misused or excessively worn equipment or studio property will be repaired or replaced at the Client's expense and charged directly to the Client.\n\nRTspaces reserves the right to invoice the Client for repair costs, replacement costs, labour costs, professional cleaning costs, and loss of business caused by damage where legally recoverable.\n\nExample replacement costs (not limited to):",
+    body: "Clients accept full responsibility for all studio areas, furniture, fixtures, props, and equipment used during their booking. Any damaged, lost, broken, stolen, misused or excessively worn equipment or studio property will be repaired or replaced at the Client's expense and charged directly to the Client.\n\nRT Spaces reserves the right to invoice the Client for repair costs, replacement costs, labour costs, professional cleaning costs, and loss of business caused by damage where legally recoverable.\n\nExample replacement costs (not limited to):",
     items: [
       "Light stands – from £80",
       "Studio lights – £250–£600",
@@ -91,13 +91,13 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   {
     title: "9. Personal property",
     items: [
-      "RTspaces accepts no responsibility for loss, theft, or damage to personal belongings brought into the studio.",
+      "RT Spaces accepts no responsibility for loss, theft, or damage to personal belongings brought into the studio.",
       "Any items left behind may be disposed of after 30 days if unclaimed.",
     ],
   },
   {
     title: "10. Liability",
-    body: "Clients enter and use the studio at their own risk. RTspaces is not liable for:",
+    body: "Clients enter and use the studio at their own risk. RT Spaces is not liable for:",
     items: [
       "Personal injury",
       "Accidents caused by failure to follow studio rules or staff instructions",
@@ -107,7 +107,7 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   {
     title: "11. Health & safety",
     items: [
-      "Clients must use the studio and equipment safely and follow all instructions given by RTspaces staff.",
+      "Clients must use the studio and equipment safely and follow all instructions given by RT Spaces staff.",
       "Equipment must only be operated by competent persons.",
       "Clients must immediately report accidents, faults, or damage.",
     ],
@@ -116,7 +116,7 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
     title: "12. Photography, recording & content",
     items: [
       "Clients remain responsible for obtaining any permissions, licences, releases, or consents required for their shoot.",
-      "RTspaces may request permission before using any behind-the-scenes content for promotional purposes.",
+      "RT Spaces may request permission before using any behind-the-scenes content for promotional purposes.",
     ],
   },
   {
@@ -130,7 +130,7 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   },
   {
     title: "14. Force majeure",
-    body: "RTspaces shall not be liable for cancellations, interruptions, delays or inability to perform services caused by events beyond reasonable control including weather, utility failures, emergencies or other unforeseen circumstances.",
+    body: "RT Spaces shall not be liable for cancellations, interruptions, delays or inability to perform services caused by events beyond reasonable control including weather, utility failures, emergencies or other unforeseen circumstances.",
   },
   {
     title: "15. Governing law",
@@ -148,9 +148,9 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   },
   {
     title: "Client agreement",
-    body: "By completing a booking with RTspaces, you confirm that:",
+    body: "By completing a booking with RT Spaces, you confirm that:",
     items: [
-      "You have read and agree to the RTspaces Terms & Conditions.",
+      "You have read and agree to the RT Spaces Terms & Conditions.",
       "You accept responsibility for all persons attending under your booking.",
       "You understand that damaged, lost, or broken equipment and studio property will be charged to you.",
       "You agree to pay any overtime, late fees, cleaning, repair, replacement, or additional charges where applicable.",

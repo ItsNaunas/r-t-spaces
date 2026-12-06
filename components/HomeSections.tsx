@@ -3,19 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookNowButton } from "@/components/booking/BookNowButton";
+import { PRICES } from "@/lib/site";
 
+// Facts only. The old "200+ creators" and "4.9/5" figures had no source.
 const studioStats = [
   { value: "5m × 5m", label: "Floor space" },
-  { value: "200+", label: "Creators served" },
-  { value: "4.9/5", label: "Average rating" },
-  { value: "8am–11pm", label: "Open daily" },
-  { value: "E12 6BT", label: "East London" },
-  { value: "100%", label: "Equipment included" },
+  { value: `£${PRICES.hourly}/hr`, label: "Studio hire" },
+  { value: "8am–11pm", label: "Open 7 days" },
+  { value: "Included", label: "Lights & backdrops" },
+  { value: "E12 6BT", label: "Manor Park" },
+  { value: "Elizabeth line", label: "Manor Park station" },
 ];
 
 /**
- * Plum trust/stats strip — sits directly below the hero for an immediate
- * brand-colour break and quick credibility.
+ * Plum stats strip — sits directly below the hero for an immediate
+ * brand-colour break and the key facts at a glance.
  */
 export function StatsStrip() {
   return (
@@ -24,7 +26,7 @@ export function StatsStrip() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {studioStats.map((s) => (
             <div key={s.label} className="text-center">
-              <p className="font-heading text-3xl font-bold sm:text-4xl">{s.value}</p>
+              <p className="font-heading text-2xl font-bold sm:text-3xl lg:text-4xl">{s.value}</p>
               <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-white/70">{s.label}</p>
             </div>
           ))}
@@ -47,11 +49,11 @@ export function OfferForkSection() {
             Two ways to book
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--primary)]">
-            Find your shoot
+            Hire the studio or book a shoot
           </h2>
           <p className="mt-4 text-lg text-[var(--muted-plum)]">
-            Run the space yourself, or have us shoot it for you. Pick your path and the
-            booking flow handles the rest.
+            Run the shoot yourself, or have our photographer shoot it for you. Both book
+            online in a few minutes.
           </p>
         </div>
 
@@ -61,7 +63,7 @@ export function OfferForkSection() {
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
                 src="/assets/studios/4a6224d3-5683-4361-bef8-5b3b1ab5be56.jpg"
-                alt="The RT Spaces studio set up for a self-run shoot"
+                alt="The studio set up for a shoot, with lights and backdrop ready"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -69,17 +71,18 @@ export function OfferForkSection() {
             </div>
             <div className="flex flex-1 flex-col p-7 sm:p-8">
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold-text)] mb-2">
-                From £55 / hour
+                £{PRICES.hourly} an hour · students £{PRICES.studentHourly}
               </p>
               <h3 className="font-heading text-2xl font-bold text-[var(--primary)]">
                 Hire the studio
               </h3>
               <p className="mt-3 flex-1 leading-relaxed text-[var(--muted-plum)]">
-                Full run of the 5m × 5m space with professional lighting and backdrops
-                included. Bring your own photographer or shoot solo. Two-hour minimum.
+                The whole 5m × 5m studio to yourself, with the lights, backdrops and changing
+                room included. Bring your own photographer or shoot it yourself.{" "}
+                {PRICES.minimumHours}-hour minimum.
               </p>
               <BookNowButton offer="hire" className="btn-primary mt-6 self-start">
-                Hire the studio
+                Check availability
               </BookNowButton>
             </div>
           </article>
@@ -89,7 +92,7 @@ export function OfferForkSection() {
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
                 src="/assets/studios/IMG_7857.JPG"
-                alt="A guided photography session at RT Spaces"
+                alt="A photo session in the studio"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -97,20 +100,95 @@ export function OfferForkSection() {
             </div>
             <div className="flex flex-1 flex-col p-7 sm:p-8">
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold-text)] mb-2">
-                From £110 · shot for you
+                From £{PRICES.sessionsFrom} · Monday to Thursday
               </p>
               <h3 className="font-heading text-2xl font-bold text-[var(--primary)]">
-                Book a session
+                Book a photo session
               </h3>
               <p className="mt-3 flex-1 leading-relaxed text-[var(--muted-plum)]">
-                A guided session with editing included — portraits, couples, families and
-                personal branding. We handle the lighting and direction.
+                Our photographer shoots it for you and you get edited images afterwards.
+                Portraits, couples, families and personal branding. Sessions run from 2 to 4
+                hours, for up to 6 people.
               </p>
-              <BookNowButton offer="session" className="btn-primary mt-6 self-start">
-                Book a session
-              </BookNowButton>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <BookNowButton offer="session" className="btn-primary">
+                  Book a session
+                </BookNowButton>
+                <Link
+                  href="/services#pricing-package"
+                  className="text-sm font-semibold text-[var(--primary)] underline underline-offset-4"
+                >
+                  Compare sessions
+                </Link>
+              </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const useCases = [
+  {
+    title: "Clothing brands and e-commerce",
+    detail:
+      "A white cyclorama for clean product and model shots, plus clothing rails, a steamer and a changing room for lookbooks.",
+    href: "/clothing-brand-photoshoot-studio",
+    link: "Studio hire for clothing brands",
+  },
+  {
+    title: "Content creators",
+    detail:
+      "Continuous LED panels, colour backdrops, a lounge corner and Wi-Fi for reels, YouTube videos and brand content.",
+    href: "/content-creator-studio-east-london",
+    link: "Studio hire for content creators",
+  },
+  {
+    title: "Photographers",
+    detail:
+      "Bring your clients for headshots and portraits. Strobes, softboxes and a tethering table are ready when you arrive.",
+    href: "/equipment",
+    link: "See the equipment",
+  },
+  {
+    title: "Getting here",
+    detail:
+      "On Romford Road in Manor Park, E12. A short walk from Manor Park station on the Elizabeth line, with limited parking at the studio.",
+    href: "/photo-studio-hire-manor-park",
+    link: "Directions and parking",
+  },
+];
+
+/**
+ * Who the studio suits, with links to the matching landing pages.
+ */
+export function UseCasesSection() {
+  return (
+    <section className="bg-white py-16 md:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.4em] text-[var(--gold-text)] mb-4">
+            Who books the studio
+          </p>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--primary)]">
+            Built for brand, product and portrait shoots
+          </h2>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {useCases.map((item) => (
+            <article key={item.title} className="flex flex-col border-t-2 border-[var(--primary)]/15 pt-6">
+              <h3 className="font-heading text-xl font-bold text-[var(--primary)]">{item.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-[var(--muted-plum)]">{item.detail}</p>
+              <Link
+                href={item.href}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] underline underline-offset-4"
+              >
+                {item.link}
+                <span aria-hidden>→</span>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -129,7 +207,7 @@ const galleryShots = [
 ];
 
 /**
- * Gallery teaser — a photography studio should show work, not bury it on /gallery.
+ * Gallery teaser — show the space on the homepage, not only on /gallery.
  */
 export function GalleryTeaserSection() {
   return (
@@ -141,7 +219,7 @@ export function GalleryTeaserSection() {
               The space
             </p>
             <h2 className="font-heading text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-              Recent scenes
+              Inside the studio
             </h2>
           </div>
           <Link
@@ -158,7 +236,7 @@ export function GalleryTeaserSection() {
             <div key={src} className="relative aspect-square overflow-hidden rounded-xl">
               <Image
                 src={src}
-                alt="Scene from the RT Spaces studio"
+                alt="Inside RT Spaces Photography Studio, Manor Park"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"

@@ -1,49 +1,58 @@
 import { FinalCtaSection, SiteFooter } from "@/components/StudioSections";
 import { GradientBars } from "@/components/ui/gradient-bars";
+import { ADDRESS_ONE_LINE, PRICES, SITE } from "@/lib/site";
+import { faqJsonLd, jsonLdString } from "@/lib/schema";
 
 const faqs = [
   {
     question: "What are your opening hours?",
-    answer: "We are open daily from 8 AM to 11 PM. Extended hours are available on request.",
+    answer: `We're open 8am to 11pm, 7 days a week. We're closed on Christmas Day.`,
   },
   {
-    question: "Where is the studio located?",
-    answer: "Unit 3E, 736-740 Romford Road, London E12 6BT. On-site parking is available after 6 PM, and Stratford station is about 12 minutes away by bus.",
+    question: "Where is the studio?",
+    answer: `${ADDRESS_ONE_LINE}. It's a short walk from Manor Park station on the Elizabeth line.`,
+  },
+  {
+    question: "Is there parking?",
+    answer:
+      "There's limited private parking at the studio, plus street parking nearby. Street parking is free after 5pm Monday to Saturday and all day Sunday.",
+  },
+  {
+    question: "How much does it cost to hire the studio?",
+    answer: `£${PRICES.hourly} an hour, with a ${PRICES.minimumHours}-hour minimum. Students pay £${PRICES.studentHourly} an hour for personal and course work, with valid student ID. Photo sessions with our photographer start at £${PRICES.sessionsFrom}.`,
   },
   {
     question: "What equipment is included?",
-    answer: "Continuous LEDs, strobes, stands, modifiers, a tethering table, and a rolling wardrobe rack, plus a white cyclorama and styled corners. There's also a dressing area, steamer and Bluetooth audio.",
+    answer:
+      "A white cyclorama, textured and colour backdrops, strobes, continuous LED panels, softboxes, a tethering table, clothing rails and hangers, a steamer, props, stools and a lounge corner. There's also a changing room, a Bluetooth speaker, Wi-Fi and a kitchenette with tea and coffee. It's all included in the price.",
   },
   {
-    question: "Can I bring my own crew?",
-    answer: "Yes. You can bring your own photographer and crew and run the shoot yourself, or book a session and we'll shoot it for you.",
+    question: "How big is the studio and how many people can come?",
+    answer:
+      "The studio is 5m × 5m. Our photo session packages take up to 6 people. For bigger groups on a studio hire, ask us before you book.",
+  },
+  {
+    question: "Can I bring my own photographer and crew?",
+    answer:
+      "Yes. Hire the studio and run the shoot yourself with your own team, or book a session and our photographer will shoot it for you.",
   },
   {
     question: "How do I book?",
-    answer: "Book right here on the site: choose studio hire or a session, pick a time, and pay your deposit online in a couple of minutes. Prefer to talk first? Email enquires@rtspaces.co.uk or call 07944667000.",
+    answer: `Book online: choose studio hire or a session, pick a time and pay your deposit. It takes a few minutes. If you'd rather talk first, email ${SITE.email} or call ${SITE.phoneDisplay}.`,
   },
   {
     question: "What's the deposit and cancellation policy?",
-    answer: "A 50% non-refundable deposit secures your booking, with the balance due before your session. Cancel 48 hours or more before and any balance you've paid is refunded; within 48 hours is non-refundable.",
+    answer:
+      "A 50% non-refundable deposit secures your booking, and the balance is due before your session. If you cancel 48 hours or more before, any balance you've paid is refunded. Cancellations within 48 hours are non-refundable.",
   },
 ];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
 
 export default function FAQPage() {
   return (
     <div className="bg-[var(--base)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faqs)) }}
       />
       {/* Hero band */}
       <section
@@ -57,11 +66,11 @@ export default function FAQPage() {
               FAQ
             </p>
             <h1 className="font-heading text-4xl leading-tight text-[var(--primary)] sm:text-5xl lg:text-6xl">
-              Frequently asked questions
+              Questions about hiring the studio
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-[var(--primary)]/90">
-              Everything you need to know about hiring the studio, what&apos;s included,
-              and how booking works.
+              Opening hours, parking, prices, kit and how booking works at our photo studio in
+              Manor Park.
             </p>
           </div>
         </div>

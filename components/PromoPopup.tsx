@@ -83,7 +83,7 @@ export function PromoPopup() {
         </button>
 
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-red-600">
-          🎉 Special offer{ends ? ` · until ${ends}` : ""}
+          Special offer{ends ? ` · until ${ends}` : ""}
         </p>
         <h2 id="promo-title" className="mt-2 font-heading text-2xl text-[var(--primary)] sm:text-3xl">
           {promo.headline || `Studio hire from £${promoFromPrice(promo)}`}

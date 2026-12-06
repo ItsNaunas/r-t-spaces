@@ -10,105 +10,103 @@ import { useScrollAnimation } from "@/lib/useScrollAnimation";
 
 const equipmentCategories = [
   {
-    title: "Lighting Equipment",
-    description: "Professional lighting solutions for every creative need",
+    title: "Lighting",
+    description:
+      "Strobes with a range of modifiers, continuous LED panels for video and reels, softboxes for soft, even light, and reflectors and diffusers to shape it.",
     items: [
       {
-        name: "Professional Softboxes",
-        description: "High-end softboxes for soft, even illumination",
+        name: "Softboxes",
+        description: "For soft, even light on faces, clothes and products.",
         image: "/assets/equipment/IMG_8064.PNG",
       },
       {
-        name: "Continuous LEDs",
-        description: "Professional LED panels for video work and continuous lighting",
+        name: "Continuous LED panels",
+        description: "Constant light for video, reels and seeing exactly what you'll get.",
         image: "/assets/equipment/IMG_8065.PNG",
       },
       {
-        name: "Strobes & Modifiers",
-        description: "Studio strobes with various modifiers and reflectors",
+        name: "Strobes and modifiers",
+        description: "Studio strobes with a range of modifiers for stills.",
         image: "/assets/equipment/33e978bc-6077-4c5d-9f38-9d23945f3353.jpg",
       },
       {
-        name: "Diffusers & Reflectors",
-        description: "Complete set of diffusers and reflectors for precise light control",
+        name: "Reflectors and diffusers",
+        description: "To bounce, soften and shape the light.",
         image: "/assets/equipment/f8c6e9ae-3bde-4eb0-a641-4d937ede8ef1.jpg",
       },
     ],
   },
   {
-    title: "Studio Equipment",
-    description: "Essential tools and amenities for seamless production",
+    title: "Studio kit",
+    description:
+      "A tethering table so you can shoot straight to a laptop, plus light stands, a clothing rail and hangers, a steamer, stools and plinths.",
     items: [
       {
-        name: "Light Stands & Grip",
-        description: "Professional light stands and grip equipment",
+        name: "Light stands",
+        description: "Stands for every light, set up before you arrive.",
         image: "/assets/equipment/772b9e7a-95cf-4571-bd3c-32ea448e8743.jpg",
       },
       {
-        name: "Tethering Station",
-        description: "Dedicated tethering setup for immediate review",
+        name: "Tethering table",
+        description: "Shoot straight to a laptop and check every frame as you go.",
         image: "/assets/equipment/13bad677-2b14-47e9-9797-3bd7cd6b030a.jpg",
       },
       {
-        name: "Rolling Wardrobe Rack",
-        description: "Mobile wardrobe rack for easy outfit changes",
+        name: "Clothing rails and hangers",
+        description: "Hang the day's looks in order, ready to change.",
         image: "/assets/equipment/IMG_7860.JPG",
       },
       {
         name: "Steamer",
-        description: "Professional garment steamer for wrinkle-free looks",
+        description: "Get creases out of clothes before they go on camera.",
         image: "/assets/equipment/IMG_7857.JPG",
       },
     ],
   },
   {
     title: "Backdrops",
-    description: "Versatile backdrop options for any creative vision",
+    description: "A white cyclorama, a textured grey backdrop and colour paper rolls.",
     items: [
       {
-        name: "White Cyclorama",
-        description: "Seamless white cyclorama for clean commercial shots",
+        name: "White cyclorama",
+        description: "A curved white wall for clean e-commerce, product and model shots.",
         image: "/assets/equipment/242d43f4-d4c0-4ade-b950-5a04b012071b.jpg",
       },
       {
-        name: "Textured Grey",
-        description: "Textured grey backdrop for editorial depth",
+        name: "Textured grey backdrop",
+        description: "Adds depth for editorial shots and portraits.",
         image: "/assets/equipment/3f4d65d6-7a25-44cc-a4f4-a1ded7995f3a.jpg",
       },
       {
-        name: "Colour Rolls",
-        description: "Curated collection of coloured backdrop rolls",
+        name: "Colour paper rolls",
+        description: "A choice of colours for a bolder background.",
         image: "/assets/equipment/778a9017-2de1-4356-9b68-319676e1ca7d.jpg",
       },
       {
-        name: "Lifestyle Setups",
-        description: "Styled lounge corners and lifestyle setups",
+        name: "Lounge corner",
+        description: "A styled corner for lifestyle shots and sit-down content.",
         image: "/assets/equipment/841f2228-3c39-4fed-9332-ae597017fca7.jpg",
       },
     ],
   },
   {
-    title: "Props & Styling",
-    description: "Curated props and styling elements to elevate your shoot",
+    title: "Props and comfort",
+    description:
+      "Props, stools and plinths for your set. A changing room, a Bluetooth speaker and a kitchenette with free tea and coffee for everyone on the shoot.",
     items: [
       {
-        name: "Stools & Plinths",
-        description: "Minimalist stools and plinths for product and portrait work",
+        name: "Stools and plinths",
+        description: "For seated portraits and for raising products to the right height.",
         image: "/assets/equipment/846c0cf7-12e1-4b08-97e2-757b380dee98.jpg",
       },
       {
-        name: "Furniture Pieces",
-        description: "Curated furniture for styled lifestyle shots",
+        name: "Product table",
+        description: "A table for flat lays and small product shots.",
         image: "/assets/equipment/IMG_7861.JPG",
       },
       {
-        name: "Neon Photo Booth Wall",
-        description: "Brandable neon wall with custom wraps for events",
-        image: "/assets/gallery/5F978C66-0CA5-46F1-8156-3E610244CDD4.jpg",
-      },
-      {
-        name: "Styling Accessories",
-        description: "Various styling accessories and decorative elements",
+        name: "Props",
+        description: "A selection of props to style your set. Ask us what's in stock.",
         image: "/assets/equipment/IMG_7863.PNG",
       },
     ],
@@ -194,8 +192,8 @@ function EquipmentTabs() {
                       <p className="text-sm md:text-base text-[var(--muted-plum)] leading-relaxed mb-4 flex-grow">
                         {item.description}
                       </p>
-                      <BookNowButton className="btn-primary text-center mt-auto">
-                        Check Availability
+                      <BookNowButton offer="hire" className="btn-primary text-center mt-auto">
+                        Check availability
                       </BookNowButton>
                     </div>
                   </article>
@@ -231,38 +229,21 @@ export default function EquipmentPage() {
         >
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[0.4em] text-[var(--primary)] mb-4">
-              Equipment & Backdrops
+              Equipment and backdrops
             </p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6 text-[var(--primary)]">
-              Complete Studio Equipment
+              Studio equipment included with every booking
             </h1>
-            <p className="text-lg md:text-xl lg:text-2xl mb-4 text-[var(--primary)] font-light">
-              <span>Ready for Your Vision</span>
-            </p>
-            
-            {/* Social Proof */}
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="flex items-center gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" style={{ color: 'var(--gold)' }}>
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <span className="text-sm md:text-base font-light text-[var(--primary)]">
-                100% Equipment Included
-              </span>
-            </div>
 
             <p className="text-base md:text-lg mb-8 leading-relaxed text-[var(--primary)] max-w-2xl mx-auto">
-              Every piece of equipment you need for a successful shoot is included in your booking. 
-              All equipment is prepped before your call time.
+              Everything below comes with your hire at no extra cost. Tell us what you&apos;re
+              shooting and we&apos;ll have it set up before you arrive.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <BookNowButton className="btn-primary group">
+              <BookNowButton offer="hire" className="btn-primary group">
                 <span className="flex items-center gap-2">
-                  Book Studio
+                  Check availability
                   <svg
                     className="w-5 h-5 transition-transform group-hover:translate-x-1"
                     fill="none"
@@ -278,7 +259,7 @@ export default function EquipmentPage() {
                 className="group rounded-full border border-white bg-transparent text-white hover:bg-white hover:text-[var(--primary)] transition-all duration-300 inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 font-medium text-sm"
               >
                 <span className="flex items-center gap-2">
-                  View Equipment
+                  See the list
                   <svg 
                     className="w-5 h-5 transition-transform group-hover:translate-y-1" 
                     fill="none" 
@@ -310,21 +291,21 @@ export default function EquipmentPage() {
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
               <div className="space-y-6">
                 <p className="text-sm uppercase tracking-[0.4em] text-[var(--primary)]">
-                  All Included
+                  No extra charge
                 </p>
                 <h3 className="font-heading text-3xl sm:text-4xl text-[var(--primary)]">
-                  Every Piece Prepped Before Your Arrival
+                  Set up before you arrive
                 </h3>
                 <p className="text-lg text-[var(--primary)] leading-relaxed">
-                  Every piece of equipment listed is included in your studio hire at no additional cost. 
-                  Our team preps everything before your call time so you can focus on creating.
+                  Send us your mood board or shot list and we&apos;ll set up the lights and
+                  backdrop before your start time, so you&apos;re not paying to set up.
                 </p>
                 <ul className="space-y-4 text-[var(--primary)]">
                   {[
-                    "All equipment prepped before your arrival",
-                    "Professional lighting setup included",
-                    "Multiple backdrop options available",
-                    "On-call support for equipment questions",
+                    "Lighting, backdrops and studio kit included in the hourly price",
+                    "A changing room, rails and a steamer for clothing shoots",
+                    "Wi-Fi, a Bluetooth speaker and free tea and coffee",
+                    "Open 8am to 11pm, 7 days a week",
                   ].map((item, index) => (
                     <li key={index} className="flex items-start gap-3">
                       <svg
@@ -347,25 +328,24 @@ export default function EquipmentPage() {
               </div>
               <div className="space-y-6">
                 <p className="text-sm uppercase tracking-[0.4em] text-[var(--primary)]">
-                  Need Something Specific?
+                  Something not listed?
                 </p>
                 <h3 className="font-heading text-3xl sm:text-4xl text-[var(--primary)]">
-                  We&apos;re Here to Help
+                  Ask us before you book
                 </h3>
                 <p className="text-lg text-[var(--primary)] leading-relaxed">
-                  Have a specific piece of equipment in mind? Let us know when you book and we&apos;ll 
-                  confirm availability or suggest alternatives. Our team is always ready to accommodate 
-                  your creative needs.
+                  Need something we haven&apos;t listed? Message us before your booking and
+                  we&apos;ll tell you straight away if we have it.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <BookNowButton className="btn-primary">
-                    Book Now
+                  <BookNowButton offer="hire" className="btn-primary">
+                    Check availability
                   </BookNowButton>
-                  <Link 
+                  <Link
                     href="/#contact"
                     className="group rounded-full border border-white bg-transparent text-white hover:bg-white hover:text-[var(--primary)] transition-all duration-300 inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 font-medium text-sm"
                   >
-                    Ask About Equipment
+                    Ask about equipment
                   </Link>
                 </div>
               </div>

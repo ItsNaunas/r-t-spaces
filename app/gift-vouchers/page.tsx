@@ -3,16 +3,20 @@ import { SiteFooter } from "@/components/StudioSections";
 import { GradientBars } from "@/components/ui/gradient-bars";
 import { VOUCHER_AMOUNTS, VOUCHER_MAX, VOUCHER_MIN } from "@/lib/vouchers";
 import { VoucherForm } from "./VoucherForm";
+import { pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Gift Vouchers | RT Spaces",
-  description: "Give studio time. RT Spaces gift vouchers for photo and video sessions in East London, valid for 12 months.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Gift Vouchers for Studio Time",
+  description:
+    "Buy a gift voucher for studio hire or a photo session at our photo studio in Manor Park, East London. Emailed straight away and valid for 12 months.",
+  path: "/gift-vouchers",
+});
 
 const points = [
-  "Emailed instantly, to you or straight to them",
+  "Emailed straight away, to you or to them",
   "Works on any studio hire or photo session",
-  "Use it across more than one booking: what's left stays on the code",
+  "Use it over more than one booking. Whatever's left stays on the code",
   "Valid for 12 months",
 ];
 
@@ -31,8 +35,8 @@ export default function GiftVouchersPage() {
               Give studio time
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-[var(--primary)]/90">
-              A gift for the photographer, creator or content-maker in your life. They choose the date and the
-              session.
+              A gift for a photographer, model or content creator. They pick the date and what to book: studio
+              hire or a photo session at our studio in Manor Park.
             </p>
           </div>
         </div>
@@ -51,8 +55,8 @@ export default function GiftVouchersPage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-[var(--muted-plum)]">
-              To use a voucher, book online and enter the code in the discount box. Questions? Email
-              enquires@rtspaces.co.uk.
+              To use a voucher, book online and enter the code in the discount box. Questions? Email{" "}
+              {SITE.email} or call {SITE.phoneDisplay}.
             </p>
           </div>
           <VoucherForm amounts={VOUCHER_AMOUNTS} min={VOUCHER_MIN} max={VOUCHER_MAX} />

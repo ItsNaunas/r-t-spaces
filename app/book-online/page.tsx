@@ -5,6 +5,8 @@ import { BookingWizard } from "@/components/booking/BookingWizard";
 import { BookingSuccessMessage } from "@/components/BookingSuccessMessage";
 import { GradientBars } from "@/components/ui/gradient-bars";
 import { resolveCheckout } from "@/lib/checkoutOutcome";
+import { PriceSummary } from "@/components/PriceSummary";
+import { PRICES, SITE } from "@/lib/site";
 
 const bookingPolicies = [
   {
@@ -30,19 +32,19 @@ const bookingPolicies = [
   {
     title: "Studio Hours",
     content:
-      "Our studio is open daily from 8 AM to 11 PM. Extended hours may be available upon request.",
+      "The studio is open 8am to 11pm, 7 days a week. We're closed on Christmas Day.",
   },
   {
     title: "Equipment & Setup",
     content:
-      "All listed equipment is included in your booking. Let us know your specific requirements when booking, and we'll have everything ready before your call time.",
+      "All the listed equipment is included in your booking. Tell us what you're shooting when you book and we'll have the lights and backdrop set up before your start time.",
   },
 ];
 
 const BALANCE_MESSAGES: Record<string, { title: string; body: string }> = {
   paid: {
     title: "Nothing left to pay",
-    body: "Your booking is already paid in full. See you at the studio!",
+    body: "Your booking is already paid in full. See you at the studio.",
   },
   invalid: {
     title: "That payment link isn't valid",
@@ -59,14 +61,14 @@ const BALANCE_MESSAGES: Record<string, { title: string; body: string }> = {
 };
 
 const availabilityInfo = {
-  title: "Check Availability",
+  title: "Check availability",
   description:
-    "Our studio is available daily from 8 AM to 11 PM. Popular time slots book quickly, so we recommend booking at least 1-2 weeks in advance.",
+    "The studio is open 8am to 11pm, 7 days a week. Pick a date in the booking form below to see the free times.",
   currentStatus: "Open for bookings",
-  popularTimes: [
-    "Weekday mornings (8 AM - 12 PM)",
-    "Weekday afternoons (2 PM - 6 PM)",
-    "Weekend slots (all day)",
+  prices: [
+    `Studio hire: £${PRICES.hourly} an hour, ${PRICES.minimumHours}-hour minimum`,
+    `Students: £${PRICES.studentHourly} an hour, with student ID`,
+    `Photo sessions with our photographer: from £${PRICES.sessionsFrom}, Monday to Thursday`,
   ],
 };
 
@@ -101,12 +103,13 @@ export default async function BookOnlinePage({
               Book Online
             </p>
             <h1 className="font-heading text-4xl leading-tight text-[var(--primary)] sm:text-5xl lg:text-6xl">
-              Reserve your studio time
+              Book the studio in Manor Park
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-[var(--primary)]/90">
-              Choose your option, pick a time, and pay your deposit in a few taps.
+              Choose studio hire or a photo session, pick a time and pay your deposit.
               We&apos;ll confirm everything by email.
             </p>
+            <PriceSummary className="mt-6 max-w-xl" />
           </div>
         </div>
       </section>
@@ -152,10 +155,10 @@ export default async function BookOnlinePage({
             </div>
             <div>
               <p className="text-sm uppercase tracking-[0.3em] text-[var(--muted-plum)] mb-2">
-                Popular Time Slots
+                Prices
               </p>
               <ul className="space-y-1 text-[var(--muted-plum)]">
-                {availabilityInfo.popularTimes.map((time, index) => (
+                {availabilityInfo.prices.map((time, index) => (
                   <li key={index} className="flex items-start gap-2">
                     <svg
                       className="h-4 w-4 text-[var(--primary)] mt-1 flex-shrink-0"
@@ -188,7 +191,7 @@ export default async function BookOnlinePage({
             {/* Quick Contact */}
             <div className="border border-[var(--accent)]/20 p-6 space-y-4 rounded-2xl">
               <h3 className="font-heading text-xl text-[var(--primary)]">
-                Need Immediate Assistance?
+                Questions before you book?
               </h3>
               <div className="space-y-3 text-sm">
                 <div>
@@ -196,10 +199,10 @@ export default async function BookOnlinePage({
                     Phone
                   </p>
                   <a
-                    href="tel:07944667000"
+                    href={SITE.phoneHref}
                     className="text-base text-[var(--primary)] hover:text-[var(--accent)] transition-colors"
                   >
-                    07944667000
+                    {SITE.phoneDisplay}
                   </a>
                 </div>
                 <div>
@@ -236,11 +239,12 @@ export default async function BookOnlinePage({
               </h3>
               <div className="space-y-2 text-[var(--muted-plum)]">
                 <p className="flex justify-between">
-                  <span>Monday - Sunday</span>
-                  <span className="font-semibold">8 AM - 11 PM</span>
+                  <span>Monday to Sunday</span>
+                  <span className="font-semibold">8am–11pm</span>
                 </p>
                 <p className="text-sm text-[var(--muted-plum)]">
-                  Extended hours available upon request
+                  {SITE.hours.closedNote}. {SITE.address.unit}, {SITE.address.street},{" "}
+                  {SITE.address.area}, {SITE.address.city} {SITE.address.postcode}.
                 </p>
               </div>
             </div>
@@ -284,18 +288,18 @@ export default async function BookOnlinePage({
         {/* Final CTA */}
         <section className="text-center space-y-6 border-t border-[var(--accent)]/20 pt-12">
           <h2 className="font-heading text-3xl text-[var(--primary)]">
-            Ready to Book?
+            Rather talk to us?
           </h2>
           <p className="text-lg text-[var(--muted-plum)] max-w-2xl mx-auto">
-            Fill out the booking form above or contact us directly for
-            immediate assistance.
+            Use the booking form above, or call or message us and we&apos;ll help you
+            find a time.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:07944667000"
+              href={SITE.phoneHref}
               className="btn-primary"
             >
-              Call Now
+              Call {SITE.phoneDisplay}
             </a>
             <a
               href="https://www.instagram.com/rtspaces/"

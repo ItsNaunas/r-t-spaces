@@ -12,37 +12,38 @@ import { studioGallery, studioServices } from "@/lib/studioData";
 import { useScrollAnimation } from "@/lib/useScrollAnimation";
 import { Lightbox } from "@/components/Lightbox";
 import { GradientBars } from "@/components/ui/gradient-bars";
+import { ADDRESS_ONE_LINE, SITE } from "@/lib/site";
 
 const studioHighlights = [
   {
-    title: "Cyclorama + sets",
+    title: "Cyclorama and sets",
     detail:
-      "Seamless white, textured concrete, and a cozy lounge corner ready for talent holding.",
+      "A white cyclorama, a textured grey backdrop, colour paper rolls and a lounge corner.",
   },
   {
-    title: "Lighting & grip",
+    title: "Lighting and kit",
     detail:
-      "Continuous LEDs, strobes, stands, modifiers, tethering table, and rolling wardrobe rack.",
+      "Strobes, continuous LED panels, softboxes, light stands, a tethering table and clothing rails.",
   },
   {
-    title: "Amenities",
+    title: "Comfort",
     detail:
-      "Dressing area, steamer, Bluetooth audio, kitchenette, and complimentary tea & coffee.",
+      "A changing room, a steamer, a Bluetooth speaker, Wi-Fi and a kitchenette with free tea and coffee.",
   },
 ];
 
 const availabilityBlocks = [
   {
-    label: "Open hours",
-    value: "Daily · 8 AM – 11 PM",
+    label: "Opening hours",
+    value: `${SITE.hours.label}. ${SITE.hours.closedNote}.`,
   },
   {
     label: "Address",
-    value: "Unit 3E, 736-740 Romford Road, London E12 6BT",
+    value: ADDRESS_ONE_LINE,
   },
   {
     label: "Contact",
-    value: "enquires@rtspaces.co.uk · 07944667000",
+    value: `${SITE.email} · ${SITE.phoneDisplay}`,
   },
 ];
 
@@ -71,22 +72,23 @@ export default function StudioPage() {
           >
             <div className="max-w-4xl mx-auto text-center space-y-8">
               <p className="text-sm uppercase tracking-[0.4em] text-[var(--primary)]/80">
-                Studio
+                The studio · Manor Park, E12
               </p>
               <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-[var(--primary)] leading-tight">
-                Take a tour of RT Spaces
+                Take a look around the studio
               </h1>
               <p className="text-lg sm:text-xl text-[var(--primary)]/90 max-w-3xl mx-auto leading-relaxed">
-                Designed for content days, lookbooks, and community events, our East
-                London studio mixes daylight with controlled lighting so you can
-                pivot between clean commercial looks and warm lifestyle scenes.
+                A 5m × 5m photography studio on Romford Road in Manor Park, East London.
+                Use the white cyclorama for clean product and model shots, or the backdrops
+                and lounge corner for portraits and content. You have the whole room for
+                your booking.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <BookNowButton className="btn-primary">
-                  Book This Studio
+                <BookNowButton offer="hire" className="btn-primary">
+                  Check availability
                 </BookNowButton>
                 <Link href="/equipment" className="rounded-full border border-white bg-transparent text-white hover:bg-white hover:text-[var(--primary)] transition-all duration-300 inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 font-medium text-sm">
-                  View Equipment
+                  See the equipment
                 </Link>
               </div>
             </div>
@@ -100,10 +102,10 @@ export default function StudioPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 md:mb-16">
               <p className="text-xs uppercase tracking-[0.4em] text-[var(--muted-plum)] mb-3">
-                Studio Gallery
+                Studio photos
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--primary)]">
-                Corners ready for your lens
+                The sets and corners
               </h2>
             </div>
 
@@ -171,7 +173,7 @@ export default function StudioPage() {
                   <div className="relative w-full h-full bg-white shadow-2xl overflow-hidden rounded-2xl border-2" style={{ borderColor: 'var(--primary)' }}>
                     <Image
                       src="/assets/44919513-a2a5-4595-af6d-e23e0acb2a87.jpg"
-                      alt="RT Spaces studio overview"
+                      alt="The RT Spaces studio in Manor Park"
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
@@ -188,8 +190,8 @@ export default function StudioPage() {
                     Ready before you arrive
                   </h2>
                   <p className="text-lg text-[var(--muted-plum)] leading-relaxed">
-                    Send through a mood board and we&apos;ll stage the space, pre-light
-                    sets, and prepare any photobooth wraps or props ahead of call time.
+                    Send us your mood board or shot list and we&apos;ll set up the lights
+                    and backdrop before your start time, so you&apos;re not paying to set up.
                   </p>
                 </div>
                 <div className="space-y-4">
@@ -248,11 +250,11 @@ export default function StudioPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 md:mb-16">
               <p className="text-xs uppercase tracking-[0.4em] text-white/80 mb-3">
-                Our Services
+                Ways to book
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-                <span className="text-white">What We </span>
-                <span className="font-heading text-white/80">Offer</span>
+                <span className="text-white">Hire, sessions and </span>
+                <span className="font-heading text-white/80">student rates</span>
               </h2>
             </div>
 
@@ -284,10 +286,10 @@ export default function StudioPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 md:mb-16">
               <p className="text-xs uppercase tracking-[0.4em] text-[var(--muted-plum)] mb-3">
-                Everything Included
+                Included in every booking
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--primary)]">
-                Equipment & Backdrops
+                Equipment and backdrops
               </h2>
             </div>
 
@@ -295,32 +297,32 @@ export default function StudioPage() {
               {/* Lighting Equipment */}
               <div className="space-y-4">
                 <h3 className="font-heading text-xl text-[var(--primary)] border-t-2 border-[var(--primary)] pt-4">
-                  Lighting Equipment
+                  Lighting
                 </h3>
                 <ul className="space-y-3 text-[var(--muted-plum)]">
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Professional softboxes</span>
+                    <span>Softboxes</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Continuous LEDs</span>
+                    <span>Continuous LED panels</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Strobes & modifiers</span>
+                    <span>Strobes and modifiers</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Diffusers & reflectors</span>
+                    <span>Reflectors and diffusers</span>
                   </li>
                 </ul>
               </div>
@@ -328,26 +330,26 @@ export default function StudioPage() {
               {/* Studio Equipment */}
               <div className="space-y-4">
                 <h3 className="font-heading text-xl text-[var(--primary)] border-t-2 border-[var(--primary)] pt-4">
-                  Studio Equipment
+                  Studio kit
                 </h3>
                 <ul className="space-y-3 text-[var(--muted-plum)]">
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Light stands & grip</span>
+                    <span>Light stands</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Tethering station</span>
+                    <span>Tethering table</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Rolling wardrobe rack</span>
+                    <span>Clothing rails and hangers</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -361,14 +363,14 @@ export default function StudioPage() {
               {/* Available Backdrops */}
               <div className="space-y-4">
                 <h3 className="font-heading text-xl text-[var(--primary)] border-t-2 border-[var(--primary)] pt-4">
-                  Available Backdrops
+                  Backdrops
                 </h3>
                 <ul className="space-y-3 text-[var(--muted-plum)]">
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>White cyclorama (seamless)</span>
+                    <span>White cyclorama</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -380,13 +382,13 @@ export default function StudioPage() {
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Colour backdrop rolls</span>
+                    <span>Colour paper rolls</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Lifestyle setups & styled corners</span>
+                    <span>Lounge corner</span>
                   </li>
                 </ul>
               </div>
@@ -394,32 +396,32 @@ export default function StudioPage() {
               {/* Props Available */}
               <div className="space-y-4">
                 <h3 className="font-heading text-xl text-[var(--primary)] border-t-2 border-[var(--primary)] pt-4">
-                  Props Available
+                  Props and comfort
                 </h3>
                 <ul className="space-y-3 text-[var(--muted-plum)]">
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Stools & plinths</span>
+                    <span>Stools, plinths and props</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Furniture pieces</span>
+                    <span>Changing room</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Neon photo booth wall</span>
+                    <span>Bluetooth speaker and Wi-Fi</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="h-5 w-5 text-[var(--primary)] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Styling accessories</span>
+                    <span>Kitchenette with tea and coffee</span>
                   </li>
                 </ul>
               </div>
@@ -438,18 +440,18 @@ export default function StudioPage() {
           <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto space-y-8">
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl text-[var(--primary)]">
-                Ready to Book This Studio?
+                Book the studio
               </h2>
               <p className="text-lg sm:text-xl text-[var(--primary)]/90 leading-relaxed">
-                Reserve your studio time today. All equipment is included and ready
-                before your call time.
+                £55 an hour with a 2-hour minimum, or £35 an hour for students. All the
+                equipment above is included.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <BookNowButton className="btn-primary">
-                  Book This Studio
+                <BookNowButton offer="hire" className="btn-primary">
+                  Check availability
                 </BookNowButton>
                 <Link href="/equipment" className="rounded-full border border-white bg-transparent text-white hover:bg-white hover:text-[var(--primary)] transition-all duration-300 inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 font-medium text-sm">
-                  View Equipment
+                  See the equipment
                 </Link>
               </div>
             </div>
