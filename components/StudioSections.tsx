@@ -301,10 +301,10 @@ export function AboutUsSection() {
                 A private photo studio in Manor Park, East London
               </h2>
               <p className="text-lg text-[var(--muted-plum)] leading-relaxed">
-                RT Spaces Photography Studio is a 5m × 5m studio kitted out for photo and
-                video shoots. The whole studio is yours for your booking. Tell us what
-                you&apos;re shooting and we&apos;ll have the lights and backdrop ready when you
-                walk in.
+                Founded by Rose &amp; Teddy, RT Spaces Photography Studio is a 5m × 5m
+                studio kitted out for photo and video shoots. The whole studio is yours for
+                your booking. Tell us what you&apos;re shooting and we&apos;ll have the lights
+                and backdrop ready when you walk in.
               </p>
             </div>
 
@@ -766,6 +766,13 @@ export function EmailSubscriptionSection() {
             <p className="text-lg text-[var(--primary)]">Thanks, you&apos;re on the list.</p>
           </div>
         )}
+        <p className="mt-10 text-sm text-[var(--primary)]/80">
+          You can ask us to remove you at any time. See our{" "}
+          <Link href="/privacy" className="underline underline-offset-2">
+            privacy notice
+          </Link>{" "}
+          for how we use your email.
+        </p>
       </div>
     </section>
   );
@@ -894,6 +901,12 @@ export function SiteFooter() {
                 className="text-[var(--muted-plum)] hover:text-[var(--primary)] transition"
               >
                 Terms and conditions
+              </Link>
+              <Link
+                href="/privacy"
+                className="text-[var(--muted-plum)] hover:text-[var(--primary)] transition"
+              >
+                Privacy notice
               </Link>
               <Link
                 href="/faq"

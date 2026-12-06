@@ -11,8 +11,16 @@ import { BOOKING_PACKAGES, ADDONS, HIRE_RATE_IDS, type BookingPackage } from "@/
 
 const MAIN_PACKAGE_IDS = ["essential-studio", "signature-studio", "luxury-studio", "engagement-story"];
 
+// This page reads the static price list, not the admin's live settings. The
+// Half Day (5 hours, £260) and Full Day (9 hours, £450) packages are hidden in
+// the admin and can't be booked, so they're left off the public page. Remove
+// an id from this list if one is switched back on in the admin.
+const HIDDEN_ON_PUBLIC_PAGE = ["half-day", "full-day"];
+
 const mainPackages = BOOKING_PACKAGES.filter((p) => MAIN_PACKAGE_IDS.includes(p.id));
-const hirePackages = BOOKING_PACKAGES.filter((p) => HIRE_RATE_IDS.includes(p.id));
+const hirePackages = BOOKING_PACKAGES.filter(
+  (p) => HIRE_RATE_IDS.includes(p.id) && !HIDDEN_ON_PUBLIC_PAGE.includes(p.id)
+);
 
 function PackageCard({ pkg }: { pkg: BookingPackage }) {
   return (

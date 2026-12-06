@@ -58,9 +58,11 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   {
     title: "6. Cancellation, rescheduling & no shows",
     items: [
-      "Booking deposits are non-refundable.",
-      "One reschedule may be permitted where notice is given at least 72 hours before the booking, subject to availability.",
-      "Requests made with less than 72 hours' notice may result in loss of deposit.",
+      "The 50% booking deposit is non-refundable.",
+      "If you cancel 48 hours or more before your booking, any balance you have already paid is refunded in full.",
+      "Cancellations made within 48 hours of the booking are non-refundable.",
+      "One reschedule may be permitted where notice is given at least 48 hours before the booking, subject to availability.",
+      "Reschedule requests made with less than 48 hours' notice may result in loss of deposit.",
       "Failure to attend the booking (“No Show”) will result in loss of all amounts paid.",
     ],
   },
@@ -122,10 +124,10 @@ export const STUDIO_TERMS_SECTIONS: PolicySection[] = [
   {
     title: "13. Data protection (GDPR)",
     items: [
-      "Client data is stored securely.",
-      "Information is used only for booking and communication.",
-      "Data is never sold or shared.",
-      "Clients may request access to, or deletion of, their data at any time.",
+      "We handle client data as set out in our privacy notice at www.rtspaces.co.uk/privacy.",
+      "Client data is stored securely and used for bookings, payments and communication.",
+      "Client data is never sold. It is shared only with the service providers that run our booking system, such as Stripe for payments, as listed in the privacy notice.",
+      "Clients may request access to, correction of, or deletion of their data at any time.",
     ],
   },
   {
