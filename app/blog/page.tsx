@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/StudioSections";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog — RT Spaces",
-  description: "Studio tips, creative insights, and behind-the-scenes content from RT Spaces photography studio in East London.",
-};
+// Kept out of search results until it has posts: an empty page doesn't help.
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Studio tips and news from RT Spaces Photography Studio in Manor Park, East London. Coming soon.",
+  path: "/blog",
+  noindex: true,
+});
 
 export default function BlogPage() {
   return (
@@ -18,7 +23,7 @@ export default function BlogPage() {
             Blog
           </h1>
           <p className="max-w-3xl text-lg text-[var(--muted-plum)]">
-            Coming soon - Stay tuned for studio tips, creative insights, and behind-the-scenes content.
+            Coming soon. We&apos;ll post lighting set-ups, shoot ideas and studio news here.
           </p>
         </section>
       </main>
@@ -26,4 +31,3 @@ export default function BlogPage() {
     </div>
   );
 }
-
