@@ -4,7 +4,7 @@ export type PolicySection = {
   items?: string[];
 };
 
-export const STUDIO_TERMS_EFFECTIVE = "24 June 2026";
+export const STUDIO_TERMS_EFFECTIVE = "6 December 2026";
 
 export const STUDIO_TERMS_INTRO =
   "These Terms & Conditions apply to all studio hire bookings made with RT Spaces. By paying a deposit, making payment, entering the studio or signing the client agreement, the Client confirms acceptance of these Terms.";
