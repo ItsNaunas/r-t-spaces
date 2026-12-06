@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/members", priority: 0.5 },
     { path: "/gift-vouchers", priority: 0.5 },
     { path: "/terms", priority: 0.3 },
+    { path: "/privacy", priority: 0.3 },
   ];
   const lastModified = new Date();
   return routes.map(({ path, priority }) => ({
