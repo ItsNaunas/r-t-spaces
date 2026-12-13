@@ -138,7 +138,7 @@ export const BOOKING_PACKAGES: BookingPackage[] = [
       "Basic studio lighting",
       "Seamless backdrop",
       "Clean, controlled environment",
-      "Studio hire only — no photographer included",
+      "Studio hire only, no photographer included",
       "Optional: photographer available £55/hr (must be pre-booked)",
     ],
     bestFor: "students, personal & educational use",
