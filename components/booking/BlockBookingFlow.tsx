@@ -364,6 +364,7 @@ export function BlockBookingFlow({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full name"
+                aria-label="Full name"
                 autoComplete="name"
                 className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
               />
@@ -372,6 +373,7 @@ export function BlockBookingFlow({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
+                aria-label="Email"
                 autoComplete="email"
                 className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
               />
@@ -379,6 +381,7 @@ export function BlockBookingFlow({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Anything we should know? (optional)"
+                aria-label="Anything we should know? (optional)"
                 rows={3}
                 maxLength={500}
                 className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"

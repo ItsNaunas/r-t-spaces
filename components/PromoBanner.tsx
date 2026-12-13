@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { usePromotion } from "@/components/usePromotion";
-import { formatPromoEnd, promoFromPrice } from "@/lib/promotion";
+import { formatPromoEnd, promoHalfDayLabel } from "@/lib/promotion";
 
 /**
  * Announcement bar above the header for as long as the special offer is live,
@@ -18,7 +18,7 @@ export function PromoBanner() {
   const fromBlock = promo.bundles[0];
 
   return (
-    <div className="w-full bg-red-600 text-white">
+    <div className="w-full bg-red-700 text-white">
       <button
         type="button"
         onClick={() => {
@@ -29,12 +29,12 @@ export function PromoBanner() {
       >
         <span className="font-semibold uppercase tracking-[0.2em]">Special offer</span>
         <span>
-          Studio hire from £{promoFromPrice(promo)}
+          Studio hire {promoHalfDayLabel(promo)}
           {fromBlock && (
             <span className="hidden sm:inline"> · block bookings from £{fromBlock.price.toFixed(2)}</span>
           )}
         </span>
-        {ends && <span className="opacity-90">Ends {ends}</span>}
+        {ends && <span>Ends {ends}</span>}
         <span className="font-semibold underline underline-offset-2">Book now</span>
       </button>
     </div>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { useBooking } from "@/components/booking/BookingProvider";
-import { formatPromoEnd, promoFromPrice } from "@/lib/promotion";
+import { formatPromoEnd, promoHalfDayLabel } from "@/lib/promotion";
 import { usePromotion } from "@/components/usePromotion";
 
 const SEEN_KEY = "rt-promo-popup-seen";
@@ -86,7 +86,7 @@ export function PromoPopup() {
           Special offer{ends ? ` · until ${ends}` : ""}
         </p>
         <h2 id="promo-title" className="mt-2 font-heading text-2xl text-[var(--primary)] sm:text-3xl">
-          {promo.headline || `Studio hire from £${promoFromPrice(promo)}`}
+          {promo.headline || `Studio hire ${promoHalfDayLabel(promo)}`}
         </h2>
 
         <ul className="mt-5 divide-y divide-[var(--lavender)] border-y border-[var(--lavender)]">

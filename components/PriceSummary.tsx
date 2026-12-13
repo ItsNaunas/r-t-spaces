@@ -36,12 +36,13 @@ export function PriceSummary({
   return (
     <div className={className}>
       {promo && (
-        <p className="mb-3 rounded-xl bg-red-600 px-4 py-2.5 text-sm leading-snug text-white">
-          <span className="font-semibold">Special offer{ends ? `, ends ${ends}` : ""}.</span> Half day (4 hours)
-          £{promo.halfDay.weekday} on weekdays, £{promo.halfDay.weekend} at weekends. Full day (8 hours)
+        <p className="mb-3 rounded-xl bg-red-700 px-4 py-2.5 text-sm leading-snug text-white">
+          <span className="font-semibold">Special offer{ends ? `, ends ${ends}` : ""}.</span> 4 hours:
+          £{promo.halfDay.weekday} on weekdays, £{promo.halfDay.weekend} at weekends. 8 hours:
           £{promo.fullDay.weekday} on weekdays, £{promo.fullDay.weekend} at weekends.
         </p>
       )}
+      {promo && <p className={`mb-2 text-sm ${muted}`}>Standard prices, for anything outside the offer:</p>}
       <dl className="grid grid-cols-3 gap-2 sm:gap-3">
         {rows.map((row) => (
           <div key={row.label} className={`rounded-xl border px-3 py-3 ${card}`}>

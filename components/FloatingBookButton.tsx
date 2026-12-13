@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { BookOnlineLink } from "@/components/booking/BookOnlineLink";
 import { usePromotion } from "@/components/usePromotion";
-import { formatPromoEnd, promoFromPrice } from "@/lib/promotion";
+import { formatPromoEnd, promoHalfDayLabel } from "@/lib/promotion";
 import { PRICES } from "@/lib/site";
 
 /**
@@ -31,7 +31,7 @@ export function FloatingBookButton() {
 
   // Kept short so it fits beside the button on a 375px-wide phone.
   const ends = formatPromoEnd(promo?.endsAt ?? null);
-  const headline = promo ? `Offer: from £${promoFromPrice(promo)}` : `From £${PRICES.hourly}/hr`;
+  const headline = promo ? `Offer: ${promoHalfDayLabel(promo)}` : `From £${PRICES.hourly}/hr`;
   const subline = promo && ends ? `Ends ${ends}` : "Open 8am–11pm daily";
 
   return (

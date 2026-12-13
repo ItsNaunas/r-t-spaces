@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookNowButton } from "@/components/booking/BookNowButton";
+import { OfferNote } from "@/components/OfferNote";
 import { PRICES } from "@/lib/site";
 
 // Facts only. The old "200+ creators" and "4.9/5" figures had no source.
 const studioStats = [
   { value: "5m × 5m", label: "Floor space" },
-  { value: `£${PRICES.hourly}/hr`, label: "Studio hire" },
+  { value: `£${PRICES.hourly}/hr`, label: "Standard hire" },
   { value: "8am–11pm", label: "Open 7 days" },
   { value: "Included", label: "Lights & backdrops" },
   { value: "E12 6BT", label: "Manor Park" },
@@ -76,10 +77,11 @@ export function OfferForkSection() {
               <h3 className="font-heading text-2xl font-bold text-[var(--primary)]">
                 Hire the studio
               </h3>
+              <OfferNote className="mt-3 text-sm" />
               <p className="mt-3 flex-1 leading-relaxed text-[var(--muted-plum)]">
                 The whole 5m × 5m studio to yourself, with the lights, backdrops and changing
                 room included. Bring your own photographer or shoot it yourself.{" "}
-                {PRICES.minimumHours}-hour minimum.
+                Hourly bookings have a {PRICES.minimumHours}-hour minimum.
               </p>
               <BookNowButton offer="hire" className="btn-primary mt-6 self-start">
                 Check availability

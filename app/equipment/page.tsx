@@ -17,12 +17,12 @@ const equipmentCategories = [
       {
         name: "Softboxes",
         description: "For soft, even light on faces, clothes and products.",
-        image: "/assets/equipment/IMG_8064.PNG",
+        image: "/assets/equipment/IMG_8064-web.jpg",
       },
       {
         name: "Continuous LED panels",
         description: "Constant light for video, reels and seeing exactly what you'll get.",
-        image: "/assets/equipment/IMG_8065.PNG",
+        image: "/assets/equipment/IMG_8065-web.jpg",
       },
       {
         name: "Strobes and modifiers",
@@ -107,7 +107,7 @@ const equipmentCategories = [
       {
         name: "Props",
         description: "A selection of props to style your set. Ask us what's in stock.",
-        image: "/assets/equipment/IMG_7863.PNG",
+        image: "/assets/equipment/IMG_7863-web.jpg",
       },
     ],
   },

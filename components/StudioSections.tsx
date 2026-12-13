@@ -730,6 +730,8 @@ export function EmailSubscriptionSection() {
             <input
               type="email"
               placeholder="Enter your email"
+              aria-label="Your email address"
+              autoComplete="email"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);

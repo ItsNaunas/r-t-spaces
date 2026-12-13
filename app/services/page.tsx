@@ -1,5 +1,6 @@
 "use client";
 
+import { OfferNote } from "@/components/OfferNote";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/StudioSections";
@@ -165,6 +166,7 @@ export default function ServicesPage() {
                 students. Or book our photographer: sessions start at £110 and include
                 edited images.
               </p>
+              <OfferNote className="text-base sm:text-lg" />
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <button
                   onClick={() => scrollToSection("packages")}

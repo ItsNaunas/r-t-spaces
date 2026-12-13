@@ -1,5 +1,6 @@
 "use client";
 
+import { OfferNote } from "@/components/OfferNote";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -446,6 +447,7 @@ export default function StudioPage() {
                 £55 an hour with a 2-hour minimum, or £35 an hour for students. All the
                 equipment above is included.
               </p>
+              <OfferNote className="text-base sm:text-lg" />
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <BookNowButton offer="hire" className="btn-primary">
                   Check availability
