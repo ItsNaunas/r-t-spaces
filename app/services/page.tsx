@@ -1,17 +1,27 @@
 "use client";
 
+import { OfferNote } from "@/components/OfferNote";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/StudioSections";
 import { BookNowButton } from "@/components/booking/BookNowButton";
+import { BookOnlineLink } from "@/components/booking/BookOnlineLink";
 import { studioServices } from "@/lib/studioData";
 import { GradientBars } from "@/components/ui/gradient-bars";
 import { BOOKING_PACKAGES, ADDONS, HIRE_RATE_IDS, type BookingPackage } from "@/lib/pricing";
 
 const MAIN_PACKAGE_IDS = ["essential-studio", "signature-studio", "luxury-studio", "engagement-story"];
 
+// This page reads the static price list, not the admin's live settings. The
+// Half Day (5 hours, £260) and Full Day (9 hours, £450) packages are hidden in
+// the admin and can't be booked, so they're left off the public page. Remove
+// an id from this list if one is switched back on in the admin.
+const HIDDEN_ON_PUBLIC_PAGE = ["half-day", "full-day"];
+
 const mainPackages = BOOKING_PACKAGES.filter((p) => MAIN_PACKAGE_IDS.includes(p.id));
-const hirePackages = BOOKING_PACKAGES.filter((p) => HIRE_RATE_IDS.includes(p.id));
+const hirePackages = BOOKING_PACKAGES.filter(
+  (p) => HIRE_RATE_IDS.includes(p.id) && !HIDDEN_ON_PUBLIC_PAGE.includes(p.id)
+);
 
 function PackageCard({ pkg }: { pkg: BookingPackage }) {
   return (
@@ -80,22 +90,37 @@ function PackageCard({ pkg }: { pkg: BookingPackage }) {
           </p>
         )}
 
-        <Link
-          href={`/?package=${encodeURIComponent(pkg.title)}#contact`}
+        {/* Opens the booking form at the right step. This used to link to
+            /?package=..., which created duplicate copies of the homepage URL. */}
+        <BookNowButton
+          offer={HIRE_RATE_IDS.includes(pkg.id) ? "hire" : "session"}
+          ariaLabel={`Book ${pkg.title}`}
           className={`mt-auto w-full text-center ${
             pkg.popular ? "btn-primary" : "btn-secondary"
           }`}
         >
-          Book Now
-        </Link>
+          Book now
+        </BookNowButton>
       </div>
     </article>
   );
 }
 
 const PRICING_SECTIONS: { id: string; label: string; description: string; packages: BookingPackage[] }[] = [
-  { id: "basic", label: "Studio hire", description: "By the hour or block. Just the space, no session package.", packages: hirePackages },
-  { id: "package", label: "Session packages", description: "Time, images, and guidance included.", packages: mainPackages },
+  {
+    id: "basic",
+    label: "Studio hire",
+    description:
+      "The whole studio and all the kit, with no photographer. Bring your own team or shoot it yourself.",
+    packages: hirePackages,
+  },
+  {
+    id: "package",
+    label: "Photo sessions with our photographer",
+    description:
+      "Our photographer shoots, and you get edited images afterwards. Sessions run Monday to Thursday.",
+    packages: mainPackages,
+  },
 ];
 
 export default function ServicesPage() {
@@ -129,24 +154,26 @@ export default function ServicesPage() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center space-y-6 max-w-4xl mx-auto">
               <p className="text-sm uppercase tracking-[0.4em] text-[var(--primary)]/80">
-                Packages / Pricing
+                Prices · Manor Park, East London
               </p>
               <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-[var(--primary)] leading-tight">
-                Simple Pricing for
+                Photo studio hire and
                 <br />
-                Every Creative Need
+                photo session prices
               </h1>
               <p className="text-lg sm:text-xl text-[var(--primary)]/90 max-w-2xl mx-auto leading-relaxed">
-                Studio sessions for every moment—portraits, couples, families, and
-                special occasions. Choose your package and book with confidence.
+                Hire the studio from £55 an hour (2-hour minimum), or £35 an hour for
+                students. Or book our photographer: sessions start at £110 and include
+                edited images.
               </p>
+              <OfferNote className="text-base sm:text-lg" />
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <button
                   onClick={() => scrollToSection("packages")}
                   className="btn-primary group"
                 >
                   <span className="flex items-center gap-2">
-                    View Packages
+                    See all prices
                     <svg
                       className="w-5 h-5 transition-transform group-hover:translate-y-1"
                       fill="none"
@@ -163,7 +190,7 @@ export default function ServicesPage() {
                   </span>
                 </button>
                 <BookNowButton className="rounded-full border border-white bg-transparent text-white hover:bg-white hover:text-[var(--primary)] transition-all duration-300 inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 font-medium text-sm">
-                  Book Now
+                  Check availability
                 </BookNowButton>
               </div>
             </div>
@@ -176,13 +203,13 @@ export default function ServicesPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <div className="text-center space-y-4 mb-10">
             <p className="text-sm uppercase tracking-[0.4em] text-[var(--muted-plum)]">
-              What&apos;s Included
+              Ways to book
             </p>
             <h2 className="font-heading text-3xl text-[var(--primary)] sm:text-4xl lg:text-5xl">
-              Studio Support & Services
+              Hire, sessions and student rates
             </h2>
             <p className="max-w-2xl mx-auto text-lg text-[var(--muted-plum)]">
-              Every booking comes with professional support to ensure your session runs smoothly from start to finish.
+              Every booking includes the lights, backdrops, changing room and kitchenette.
             </p>
           </div>
 
@@ -228,13 +255,14 @@ export default function ServicesPage() {
         <section id="packages" className="scroll-mt-24">
           <div className="text-center space-y-4 mb-12">
             <p className="text-sm uppercase tracking-[0.4em] text-[var(--muted-plum)]">
-              Choose Your Package
+              Prices
             </p>
             <h2 className="font-heading text-3xl text-[var(--primary)] sm:text-4xl lg:text-5xl">
-              Flexible Booking Options
+              Choose hire or a session
             </h2>
             <p className="max-w-2xl mx-auto text-lg text-[var(--muted-plum)]">
-              All packages include professional guidance and private online gallery where applicable.
+              Studio hire is the space and the kit. Photo sessions add our photographer and
+              edited images.
             </p>
             <nav className="flex flex-wrap justify-center gap-4 pt-2" aria-label="Jump to pricing section">
               {PRICING_SECTIONS.map((sec) => (
@@ -291,8 +319,8 @@ export default function ServicesPage() {
                 </svg>
               </div>
               <ul className="flex-grow space-y-2 text-base text-[var(--muted-plum)] list-disc list-inside">
-                <li>A non-refundable deposit is required to secure your booking.</li>
-                <li>Remaining balance is due before your session begins. We&apos;ll email you a secure payment link 2 days before.</li>
+                <li>A non-refundable deposit secures your booking.</li>
+                <li>The balance is due before your session starts. We&apos;ll email you a secure payment link 2 days before.</li>
                 <li>Special mini sessions are released for limited events only (Valentine&apos;s, Mother&apos;s Day, Christmas).</li>
               </ul>
             </div>
@@ -303,10 +331,10 @@ export default function ServicesPage() {
         <section id="addons" className="scroll-mt-24">
           <div className="text-center space-y-4 mb-12">
             <p className="text-sm uppercase tracking-[0.4em] text-[var(--muted-plum)]">
-              Enhance Your Session
+              Extras
             </p>
             <h2 className="font-heading text-3xl text-[var(--primary)] sm:text-4xl lg:text-5xl">
-              Optional Add-ons
+              Optional add-ons
             </h2>
             <p className="max-w-2xl mx-auto text-lg text-[var(--muted-plum)]">
               Add extra images, time, or people to your session. Ask about prints and albums when you book.
@@ -352,10 +380,10 @@ export default function ServicesPage() {
 
           <div className="mt-12 text-center">
             <p className="text-base text-[var(--muted-plum)] mb-6">
-              Interested in adding any of these to your booking?
+              You can add these when you book.
             </p>
             <BookNowButton className="btn-primary">
-              Request Add-ons When Booking
+              Book and choose add-ons
             </BookNowButton>
           </div>
         </section>
@@ -373,25 +401,25 @@ export default function ServicesPage() {
           <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16 items-center">
             <div className="space-y-6">
               <p className="text-sm uppercase tracking-[0.5em] text-[var(--primary)]">
-                Ready when you are
+                Open 8am–11pm, 7 days
               </p>
               <h2 className="font-heading text-3xl text-[var(--primary)] sm:text-4xl lg:text-5xl">
-                Ready to Book Your Session?
+                Book the studio
               </h2>
               <h3 className="font-heading text-2xl sm:text-3xl text-[var(--primary)]">
-                Book RT Spaces for your <span className="text-[var(--accent-gold)]">next</span> shoot
+                Pick a time for your <span className="text-[var(--accent-gold)]">next</span> shoot
               </h3>
               <p className="text-lg text-[var(--primary)] leading-relaxed">
-                Choose your package and book your studio session today. All
-                equipment is included and ready before your call time.
+                Choose hire or a session, pick a time and pay your deposit online. All the
+                equipment is included and set up before you arrive.
               </p>
             </div>
             <div className="flex flex-col gap-4">
-              <BookNowButton className="btn-primary w-full text-center">
-                Book Now
-              </BookNowButton>
+              <BookOnlineLink className="btn-primary w-full text-center" location="services_final_cta">
+                Check availability
+              </BookOnlineLink>
               <Link href="/#contact" className="btn-cta w-full text-center">
-                Message us
+                Contact us
               </Link>
             </div>
           </div>

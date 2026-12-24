@@ -7,12 +7,14 @@ import {
   STUDIO_TERMS_SECTIONS,
 } from "@/lib/studioTerms";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — RT Spaces",
+export const metadata: Metadata = pageMetadata({
+  title: "Studio Hire Terms and Conditions",
   description:
-    "Studio hire Terms & Conditions and client agreement for RT Spaces. Bookings, deposits, payments, late fees, damage liability, and governing law.",
-};
+    "Studio hire terms and conditions for RT Spaces Photography Studio in Manor Park, East London: bookings, deposits, payments, cancellations, late fees and damage.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

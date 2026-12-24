@@ -6,6 +6,9 @@ import { PublicChrome } from "@/app/_components/PublicChrome";
 import { BookingProvider } from "@/components/booking/BookingProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { AttributionCapture } from "@/components/AttributionCapture";
+import { SITE } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/seo";
+import { businessJsonLd, jsonLdString, websiteJsonLd } from "@/lib/schema";
 
 // Space Grotesk (Display / Heading Font — modern geometric sans)
 const spaceGrotesk = Space_Grotesk({
@@ -33,11 +36,22 @@ const newIconScript = localFont({
   fallback: ['cursive'],
 });
 
+const DEFAULT_TITLE = "Photography Studio Hire in Manor Park, East London | RT Spaces Photography Studio";
+const DEFAULT_DESCRIPTION =
+  "Private photography and content studio for hire in Manor Park, East London. White cyclorama, lighting and changing room included. From £55 an hour, open 8am–11pm daily.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.rtspaces.co.uk"),
-  title: "RT Spaces — Photography Studio Hire East London",
-  description:
-    "RT Spaces offers daylight-ready studio hire, creative sessions, and photobooth packages in East London from 8 AM to 11 PM daily.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE.name}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE.name,
+  // Google Search Console ownership check (property https://www.rtspaces.co.uk/).
+  verification: {
+    google: "rsb9B_vOop4jcjKWWWB175Mgl9objOZK7PMYCzsGKXI",
+  },
   icons: {
     icon: [
       { url: '/assets/logo/favicon.png', sizes: '32x32', type: 'image/png' },
@@ -48,29 +62,21 @@ export const metadata: Metadata = {
     ],
     shortcut: '/assets/logo/favicon.png',
   },
+  // Defaults only. Each public page sets its own title, description, canonical
+  // URL and Open Graph tags through pageMetadata() in lib/seo.ts.
   openGraph: {
-    title: "RT Spaces — Photography Studio Hire East London",
-    description:
-      "RT Spaces offers daylight-ready studio hire, creative sessions, and photobooth packages in East London from 8 AM to 11 PM daily.",
-    url: "https://www.rtspaces.co.uk",
-    siteName: "RT Spaces",
-    images: [
-      {
-        url: "/assets/logo/social.png", // Landscape image (1200x630) for social sharing
-        width: 1200,
-        height: 630,
-        alt: "RT Spaces - Photography Studio Hire East London",
-      },
-    ],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    siteName: SITE.name,
+    images: [OG_IMAGE], // Landscape image (1200x630) for social sharing
     locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RT Spaces — Photography Studio Hire East London",
-    description:
-      "RT Spaces offers daylight-ready studio hire, creative sessions, and photobooth packages in East London from 8 AM to 11 PM daily.",
-    images: ["/assets/logo/social.png"], // Landscape image for Twitter
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -87,10 +93,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${newIconScript.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(businessJsonLd()) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd()) }}
+        />
         <BookingProvider>
           <PublicChrome />
           {children}

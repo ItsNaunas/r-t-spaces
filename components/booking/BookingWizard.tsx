@@ -5,7 +5,7 @@ import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { CalcomWidget, type CalBookingSuccess } from "@/components/CalcomWidget";
 import { BlockBookingFlow } from "@/components/booking/BlockBookingFlow";
-import { formatPromoEnd, promoFromPrice } from "@/lib/promotion";
+import { formatPromoEnd, promoHalfDayLabel } from "@/lib/promotion";
 import { usePromotion } from "@/components/usePromotion";
 import {
   calculateHours,
@@ -470,7 +470,7 @@ export function BookingWizard({
           throw new Error(data?.error ?? "Something went wrong");
         }
         setStatus("success");
-        setMessage("Thanks! We'll confirm within 24 hours.");
+        setMessage("Thanks. We'll confirm within 24 hours.");
       }
     } catch (error) {
       setStatus("error");
@@ -569,7 +569,7 @@ export function BookingWizard({
               <OfferCard
                 title="Hire the studio"
                 blurb="Bring your own camera and crew. Full run of the space and all equipment, by the hour or day."
-                price={promo ? `From £${promoFromPrice(promo)}` : "From £55/hr"}
+                price={promo ? `Offer: ${promoHalfDayLabel(promo)}` : "From £55/hr"}
                 active={offer === "hire"}
                 onClick={() => {
                   track("booking_offer", { offer: "hire" });
@@ -731,6 +731,7 @@ export function BookingWizard({
                         ) : (
                           <input
                             type="checkbox"
+                            aria-label={addon.label}
                             checked={!!addonQuantities[addon.id]}
                             onChange={(e) =>
                               setAddonQuantities((q) => ({ ...q, [addon.id]: e.target.checked ? 1 : 0 }))
@@ -803,6 +804,7 @@ export function BookingWizard({
                   value={formData.name}
                   onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
                   placeholder="Full name"
+                  aria-label="Full name"
                   autoComplete="name"
                   required
                   className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
@@ -812,6 +814,7 @@ export function BookingWizard({
                   value={formData.email}
                   onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
                   placeholder="Email"
+                  aria-label="Email"
                   autoComplete="email"
                   required
                   className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
@@ -820,6 +823,7 @@ export function BookingWizard({
                   value={formData.notes}
                   onChange={(e) => setFormData((p) => ({ ...p, notes: e.target.value }))}
                   placeholder="What are you planning, and roughly when?"
+                  aria-label="What are you planning, and roughly when?"
                   rows={4}
                   maxLength={1000}
                   className="rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
@@ -890,6 +894,7 @@ export function BookingWizard({
                   value={discountInput}
                   onChange={(e) => setDiscountInput(e.target.value.toUpperCase())}
                   placeholder="Discount code"
+                  aria-label="Discount code"
                   className="flex-1 rounded-xl border border-[var(--lavender)] bg-white px-3 py-2 text-sm text-[var(--primary)] outline-none focus:border-[var(--primary)]"
                 />
                 <button

@@ -19,7 +19,7 @@ const MEMBERSHIP_TIERS = [
     priceLabel: "£120",
     period: "pcm",
     description:
-      "A great fit for freelancers who want to grow their portfolio and attract more clients.",
+      "For freelancers building a portfolio who can shoot on weekdays.",
     benefits: [
       "£120 per month, minimum three-month commitment",
       "8 hours of studio time included every month",
@@ -29,7 +29,7 @@ const MEMBERSHIP_TIERS = [
     ],
     popular: false,
     image: "/assets/gallery/0597e892-11ea-4d66-858d-c956f9f6fc6e.jpg",
-    imageAlt: "Creative session and tethered capture at RT Spaces",
+    imageAlt: "Shooting tethered to a laptop in the studio",
   },
   {
     id: "signature",
@@ -38,7 +38,7 @@ const MEMBERSHIP_TIERS = [
     priceLabel: "£250",
     period: "pcm",
     description:
-      "Built for creatives who want to factor studio time into their rates and use the space regularly for test shoots and portfolio work.",
+      "For photographers and creators who shoot regularly, including weekends, and want to book their slots ahead.",
     benefits: [
       "£250 per month, minimum three-month commitment",
       "12 hours of studio hire included each month (weekdays and weekends)",
@@ -48,7 +48,7 @@ const MEMBERSHIP_TIERS = [
     ],
     popular: true,
     image: "/assets/gallery/919177f2-e71e-4881-90d0-b0eef3b4ccfc.jpg",
-    imageAlt: "Professional studio space with cyclorama at RT Spaces",
+    imageAlt: "The white cyclorama in the studio",
   },
 ];
 
@@ -195,7 +195,7 @@ export default function MembersPage() {
       {showSuccess && (
         <div className="bg-[var(--primary)] text-white px-4 py-4 text-center">
           <p className="font-heading text-lg">
-            Thank you for joining. Welcome to the circle.
+            Thanks for joining as a member.
           </p>
           <button
             type="button"
@@ -235,12 +235,12 @@ export default function MembersPage() {
               Memberships
             </p>
             <h1 className="font-heading text-4xl text-[var(--primary)] sm:text-5xl lg:text-6xl leading-tight mt-4">
-              Join as a member
+              Studio membership
             </h1>
             <p className="mt-6 text-lg text-[var(--primary)]/90 sm:text-xl leading-relaxed max-w-2xl mx-auto">
-              Membership gives you access to reduced rates on studio hire, session
-              packages, and priority booking. Choose the tier that fits how you
-              work, with monthly billing and a three-month minimum.
+              For photographers and creators who use the studio every month. Each plan
+              includes studio hours every month and a lower rate for extra hours. Billed
+              monthly, with a three-month minimum.
             </p>
           </div>
         </div>
@@ -266,11 +266,11 @@ export default function MembersPage() {
               Book a session
             </p>
             <h2 className="font-heading text-3xl text-[var(--primary)] sm:text-4xl mt-2">
-              More from RT Spaces
+              Not ready for a membership?
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-[var(--muted-plum)]">
-              Session packages and studio hire—member rates apply when you book
-              with your member email.
+              Book a one-off photo session with our photographer, or hire the studio by
+              the hour.
             </p>
           </div>
 
@@ -289,12 +289,13 @@ export default function MembersPage() {
                 <p className="font-heading text-2xl text-[var(--primary)] mb-4">
                   £{pkg.price}
                 </p>
-                <Link
-                  href={`/?package=${encodeURIComponent(pkg.title)}#contact`}
+                <BookNowButton
+                  offer="session"
+                  ariaLabel={`Book ${pkg.title}`}
                   className="btn-secondary w-full text-center"
                 >
                   Book now
-                </Link>
+                </BookNowButton>
               </article>
             ))}
           </div>

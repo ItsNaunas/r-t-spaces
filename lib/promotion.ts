@@ -45,7 +45,7 @@ export const DEFAULT_PROMOTION: Promotion = {
   startsAt: null,
   endsAt: null,
   popupEnabled: true,
-  headline: "Special offer: studio hire from £50",
+  headline: "Special offer: 4 hours from £50",
   halfDay: { weekday: 50, weekend: 60 },
   fullDay: { weekday: 80, weekend: 100 },
   bundles: [
@@ -103,11 +103,6 @@ export function toPublicPromotion(p: Promotion, now: Date = new Date()): PublicP
     weekendMinDays: p.weekendMinDays,
     extraBackdropPrice: p.extraBackdropPrice,
   };
-}
-
-/** Lowest advertised price, for "from £X". */
-export function promoFromPrice(p: Pick<Promotion, "halfDay" | "fullDay">): number {
-  return Math.min(p.halfDay.weekday, p.halfDay.weekend, p.fullDay.weekday, p.fullDay.weekend);
 }
 
 // ─── Dates (the studio is in London; customers may not be) ───────────────────
@@ -247,6 +242,15 @@ export function addDaysToKey(key: string, days: number): string {
   const d = new Date(`${key}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+/**
+ * "£50 for 4 hours": always says what the offer price buys, so it can't be
+ * mistaken for an hourly rate next to the normal £55 an hour.
+ */
+export function promoHalfDayLabel(p: Pick<Promotion, "halfDay">): string {
+  const { weekday, weekend } = p.halfDay;
+  return `${weekday === weekend ? "" : "from "}£${Math.min(weekday, weekend)} for 4 hours`;
 }
 
 /** "4 November" — the last day of the offer, in London. */
